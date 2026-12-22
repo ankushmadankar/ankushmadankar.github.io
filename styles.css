@@ -68,8 +68,10 @@ nav a { flex: none; font-weight: 500; }
 .end { background: var(--end); color: #fff; }
 .ruled { border-top: 1px solid var(--rule); }
 
-.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
-.big { font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
+.big { font-size: clamp(40px, 4.2vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
+.result { display: flex; flex-direction: column; }
+.result .bars { margin-top: auto; padding-top: 18px; }
 .bars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; margin-top: 18px; font-size: 15px; }
 .bars i { height: 18px; width: var(--w); background: var(--soft); }
 .bars .hit { background: var(--hit); }
