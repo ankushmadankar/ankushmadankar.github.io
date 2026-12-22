@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankush Madankar, senior software engineer and architect</title>
+<meta name="description" content="Senior software engineer and architect in Pune, India. 14 years of C# and .NET: system design, WPF desktop apps, ArcGIS Pro add-ins and web APIs, plus AI tools with MCP and RAG.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ankush Madankar, senior software engineer and architect">
+<meta property="og:description" content="14 years of C# and .NET: system design, WPF desktop apps, ArcGIS Pro add-ins and web APIs, plus AI tools with MCP and RAG.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="name" href="#main">Ankush Madankar</a>
+  <nav aria-label="Main">
+    <a href="#results">Results</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="intro">
+      <h1>I design and build .NET software for maps, planning and industry</h1>
+      <p>I am a senior software engineer and architect in Pune, India, with 14 years of experience in C# and .NET. I make technical decisions, write the code, solve hard problems and guide team members. Today I do this for an ArcGIS Pro add-in for Swedish city planning.</p>
+      <p>I also use AI-assisted development, and build my own AI tools with MCP and RAG.</p>
+      <p class="actions">
+        <a class="btn" href="#projects">See projects</a>
+        <a class="btn line" href="#contact">Contact me</a>
+      </p>
+    </div>
+
+    <figure class="plan">
+      <svg viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="plan-title">
+        <title id="plan-title">Drawing of an invented detailed plan with housing, a centre, a school, a park and water. Two geometry errors are marked.</title>
+        <defs>
+          <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="9" height="9" fill="#fff" fill-opacity=".55"/><rect width="4" height="9" fill="#d6006c"/>
+          </pattern>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb0d6"/><stop offset="1" stop-color="#a5d8ea"/></linearGradient>
+        </defs>
+        <rect x="-400" y="-400" width="1500" height="1500" fill="#f3f4f2"/>
+        <path d="M-400 90H-20C150 60 260 170 420 110S620 40 720 90H1100V-400H-400Z" fill="url(#sea)"/>
+        <path d="M-400 90H-20C150 60 260 170 420 110S620 40 720 90H1100V134L-400 327Z" fill="#a9d18e"/>
+        <path d="M-20 90C150 60 260 170 420 110S620 40 720 90" fill="none" stroke="#fff" stroke-width="7"/>
+        <path d="M612 214L1100 151V1100H730Z" fill="#a9d18e"/>
+        <g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2">
+          <path d="M-20 46C150 16 270 122 420 66S620 2 720 46"/>
+          <path d="M-20 14C150 -16 270 84 420 32S620 -30 720 14"/>
+        </g>
+        <g id="zones" stroke="#1c2430" stroke-width="2.5" stroke-linejoin="round"></g>
+        <g id="buildings"></g>
+        <g id="trees"></g>
+        <polygon id="overlap" fill="url(#hatch)" stroke="#d6006c" stroke-width="3"/>
+        <polygon id="gap" fill="url(#hatch)" stroke="#d6006c" stroke-width="3"/>
+        <g class="labels" aria-hidden="true">
+          <text x="130" y="50">Water</text><text x="126" y="238">Park</text>
+          <text x="124" y="307">Housing</text><text x="300" y="300">Housing</text><text x="484" y="277">Centre</text>
+          <text x="118" y="502">School</text><text x="322" y="474">Care</text><text x="510" y="454">Housing</text>
+        </g>
+        <g id="pins" aria-hidden="true">
+          <g transform="translate(456 315)"><circle r="17"/><text y="7">1</text></g>
+          <g transform="translate(473 445)"><circle r="17"/><text y="7">2</text></g>
+        </g>
+      </svg>
+      <figcaption>
+        <p id="plan-status" role="status"><strong>2 errors found.</strong> 1: housing overlaps the centre. 2: a corner is not snapped, so there is a gap.</p>
+        <button id="plan-fix" class="btn" type="button">Fix errors</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="results" class="band">
+    <h2>Quality software, built to run fast</h2>
+    <div class="results">
+      <div class="result">
+        <p class="big">4x</p>
+        <p>faster startup of a broadcast network management system at Persistent Systems, by loading modules only when needed.</p>
+        <div class="bars" role="img" aria-label="Startup time after the change is one quarter of the time before">
+          <span>Before</span><i style="--w:100%"></i><span>After</span><i class="hit" style="--w:25%"></i>
+        </div>
+      </div>
+      <div class="result">
+        <p class="big">Up to 8x</p>
+        <p>faster database queries in a Bosch mobility product, by tuning Entity Framework LINQ queries.</p>
+        <div class="bars" role="img" aria-label="Best case query time after the change is one eighth of the time before">
+          <span>Before</span><i style="--w:100%"></i><span>After</span><i class="hit" style="--w:12.5%"></i>
+        </div>
+      </div>
+    </div>
+    <p class="awards"><strong>Recognition:</strong> Siemens Start Award, March 2023. Certification of Appreciation from Sokigo | Addnode India, for work in the Map &amp; Planning team.</p>
+  </section>
+
+  <section id="projects" class="band tint">
+    <h2>Projects I build on my own</h2>
+    <div class="projects">
+      <article class="wide">
+        <h3>Local RAG</h3>
+        <p>Answers questions about your own documents with retrieval-augmented generation (RAG), and shows the source of each answer. The language model, the vector search and the files all stay on one computer, so it works offline. The model can also call a search tool to look for more.</p>
+        <ol class="flow"><li>Your files</li><li>Vectors in SQLite</li><li>Closest matches</li><li>Answer with sources</li></ol>
+        <p class="tech">C#, ASP.NET Core, Microsoft.Extensions.AI, Ollama, embeddings, vector search, tool calling, SQLite</p>
+      </article>
+      <article>
+        <h3>Desktop MCP template</h3>
+        <p>Lets an AI client read data from a running Windows desktop app, and change it only after the user confirms. One generic server works for every app: you write operations, and each becomes an AI tool.</p>
+        <ol class="flow"><li>AI client</li><li>MCP server</li><li>Named pipe</li><li>Your app</li></ol>
+        <p class="tech">C#, .NET 8 and 10, Model Context Protocol, named pipes, NuGet</p>
+      </article>
+      <article>
+        <h3>Web API MCP template</h3>
+        <p>Adds an MCP endpoint to an ASP.NET Core Web API. The AI client works as the signed-in user, with the same rules and data as the REST endpoints, and asks before it changes anything.</p>
+        <ol class="flow"><li>AI client</li><li>Token and scopes</li><li>MCP endpoint</li><li>Shared service</li></ol>
+        <p class="tech">C#, ASP.NET Core, Model Context Protocol, bearer tokens, rate limits</p>
+      </article>
+      <article>
+        <h3><a href="https://github.com/ankushmadankar/Translator">Translator</a></h3>
+        <p>A simple Windows desktop app that turns speech into English text. Hold a key while someone speaks, or use live mode to translate at each pause. It runs on the PC, so the audio is not sent to an online service.</p>
+        <ol class="flow"><li>Speech</li><li>Hold a key or live</li><li>Translate on the PC</li><li>English text</li></ol>
+        <p class="tech">C#, WPF, MVVM, Whisper.net, NAudio</p>
+      </article>
+      <article>
+        <h3>Serilog sink for ActiveMQ</h3>
+        <p>Sends Serilog log events to an Apache ActiveMQ queue or topic. It writes each batch as one transaction, reconnects by itself and tries failed batches again.</p>
+        <ol class="flow"><li>Your app</li><li>Serilog</li><li>Batch</li><li>ActiveMQ</li></ol>
+        <p class="tech">C#, Serilog, Apache ActiveMQ, OpenWire, SSL</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="band">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li>
+        <p class="when">Sep 2023 to now<span>Pune</span></p>
+        <div>
+          <h3>Software Architect, Addnode India</h3>
+          <p>I work on Sokigo's Map &amp; Planning products, and help move customers from GEOSECMA and ArcMap to the Gaida platform.</p>
+          <ul>
+            <li>Make design and architecture decisions, review code and guide team members.</li>
+            <li>Design and develop main parts of an ArcGIS Pro add-in: Plan Explorer, attribute editing, hyperlink and legend tools.</li>
+            <li>Build a validation engine that finds geometry and attribute errors in plans and corrects them, with undo.</li>
+            <li>Deliver workflows that publish plans to Sweden's national platform (NGP), with status tracking and GeoJSON import and export.</li>
+            <li>Develop offline editing and sync between desktop and server.</li>
+            <li>Find the root causes of crashes and hangs, and make the add-in more stable.</li>
+            <li>Built an internal proof of concept with the Model Context Protocol (MCP), so an AI assistant can read the selected plan and explain its validation errors. It is read-only and off by default.</li>
+            <li>Created an AI-assisted workflow with Claude, where one session looks for bugs and another tries to disprove them.</li>
+            <li>Researched how retrieval-augmented generation (RAG) could suggest the right plan regulations, with rule checks and user approval.</li>
+          </ul>
+          <p class="tech">C#, ArcGIS Pro SDK, WPF, MVVM, NetTopologySuite, Web API, EF Core, SQL Server, xUnit, MCP, Claude</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">Aug 2021 to Sep 2023<span>Pune</span></p>
+        <div>
+          <h3>Senior Software Engineer, Siemens</h3>
+          <p>SiMetry, an application to connect to and view many kinds of data.</p>
+          <ul>
+            <li>Led several services from start to finish and owned several modules.</li>
+            <li>Built the identity and access service used by several microservices.</li>
+            <li>Developed a scheduler service with Quartz.NET, RabbitMQ and CQRS.</li>
+            <li>Designed a report builder in Angular for tenant billing and charts.</li>
+          </ul>
+          <p class="tech">ASP.NET Core, Angular, TypeScript, gRPC, MongoDB, PostgreSQL, RabbitMQ, Azure DevOps</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">Jan 2020 to Aug 2021<span>Nagpur</span></p>
+        <div>
+          <h3>Senior Engineering Lead, Persistent Systems</h3>
+          <p>NMX, a system that operates and controls broadcast and streaming services.</p>
+          <ul>
+            <li>Used dotTrace to find and remove performance problems, including slow startup.</li>
+            <li>Solved field issues, studied the impact of changes and delivered new features.</li>
+          </ul>
+          <p class="tech">C#, WPF, WCF, microservices, AWS-hosted services, dotTrace</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">Sep 2017 to Jan 2020<span>Pune</span></p>
+        <div>
+          <h3>Senior Software Engineer, Siemens</h3>
+          <p>WESTCAD-E, a control system for railway signalling, including ETCS.</p>
+          <ul>
+            <li>Built a data connector for devices on BACnet networks.</li>
+            <li>Explored ML.NET to predict alarms and errors.</li>
+          </ul>
+          <p class="tech">C#, WinForms, WPF, ASP.NET MVC, Angular, UDP, BACnet, ML.NET</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">Feb 2016 to Aug 2017<span>Pune</span></p>
+        <div>
+          <h3>Senior Software Engineer, Bosch</h3>
+          <p>XMS (Xtended Mobility Suite): query tuning, change requests, user support and code reviews.</p>
+          <p class="tech">C#, WCF, Web API, SQL Server, WPF, Windows Services</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">May 2015 to Jan 2016<span>Pune</span></p>
+        <div>
+          <h3>Software Developer, Decos Software Development</h3>
+          <p>The reporting feature of OTOsuite, software for hearing-care professionals.</p>
+          <p class="tech">C#, WPF, Moq, WiX, NuGet, Jenkins</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">Jun 2012 to May 2015<span>Nagpur</span></p>
+        <div>
+          <h3>Programmer, Excellon Software</h3>
+          <p>A cloud-based management system for vehicle dealers: screens, reports, stored procedures and a central email service.</p>
+          <p class="tech">C#, WPF, WCF, ASP.NET MVC, SQL Server, Azure, DevExpress</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills" class="band ruled">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Technical leadership</dt><dd>Technical design, code reviews, root-cause analysis, impact analysis, estimation, guiding team members</dd></div>
+      <div><dt>AI engineering</dt><dd>AI-assisted development with Claude, agentic AI, Model Context Protocol (MCP), retrieval-augmented generation (RAG), embeddings, vector search, ML.NET</dd></div>
+      <div><dt>.NET and backend</dt><dd>C#, modern .NET and .NET Framework, ASP.NET Core, Web API, EF Core, gRPC, WCF</dd></div>
+      <div><dt>Desktop and web UI</dt><dd>WPF, MVVM, XAML, WinForms, Angular, TypeScript, JavaScript</dd></div>
+      <div><dt>GIS</dt><dd>ArcGIS Pro SDK, ArcMap, geodatabases, GeoJSON, coordinate systems</dd></div>
+      <div><dt>Swedish planning</dt><dd>Detailed plans (detaljplan), the Planning and Building Act (PBL), Lantmäteriet's plan rules, NGP delivery</dd></div>
+      <div><dt>Architecture</dt><dd>Clean architecture, SOLID, domain-driven design, microservices, CQRS</dd></div>
+      <div><dt>Data and messaging</dt><dd>SQL Server, PostgreSQL, MongoDB, MySQL, RabbitMQ, AWS SQS</dd></div>
+      <div><dt>Quality and delivery</dt><dd>xUnit, NUnit, Moq, SonarQube, dotTrace, Git, Azure DevOps, Jenkins, Docker, NuGet, WiX</dd></div>
+    </dl>
+    <div class="study">
+      <div>
+        <h3>Education</h3>
+        <p>Bachelor of Engineering, Information Technology<br>Yeshwantrao Chavan College of Engineering, Nagpur, 2008 to 2012</p>
+      </div>
+      <div>
+        <h3>Certification</h3>
+        <p>Microsoft Certified: Azure Fundamentals (<span style="white-space:nowrap">AZ-900</span>)</p>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <p>English, Hindi, Marathi</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band end">
+    <h2>Contact</h2>
+    <p>Write to me about .NET engineering, architecture or GIS work.</p>
+    <p class="mail"><a href="mailto:ankush.madankar@gmail.com">ankush.madankar@gmail.com</a></p>
+    <p class="links">
+      <a href="https://linkedin.com/in/ankushmadankar-286b81a0" rel="me noopener">LinkedIn</a>
+      <a href="https://github.com/ankushmadankar" rel="me noopener">GitHub</a>
+    </p>
+  </section>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>

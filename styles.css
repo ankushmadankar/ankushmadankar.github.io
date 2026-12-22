@@ -1,0 +1,139 @@
+/* main = first screen, menu and contact. tint = projects band. hit = accent. housing = plots in the plan. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #14181f);
+  --ink: light-dark(#1c2430, #eef1f4);
+  --soft: light-dark(#51596a, #aeb6c2);
+  --rule: light-dark(#cfd4db, #39414d);
+  --dark: #1c2430;
+  --main: #0d5570; --on-main: #ffffff; --end: #0d5570;
+  --tint: light-dark(#cde8ef, #12323f); --hit: light-dark(#d4431f, #ff8a66); --housing: #f7c3a2;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 49px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+  font: 17px/1.55 "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.05; letter-spacing: -.02em; }
+h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -.015em; margin-bottom: clamp(24px, 3vw, 44px); }
+h3 { font-size: 22px; line-height: 1.25; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--hit); outline-offset: 3px; }
+.top :focus-visible, .intro :focus-visible, .end :focus-visible { outline-color: currentColor; }
+.top :focus-visible { outline-offset: -3px; }
+
+.skip { position: absolute; left: -999px; z-index: 9; background: #fff; color: #000; padding: 12px 16px; }
+.skip:focus { left: 8px; top: 8px; }
+
+.top {
+  position: sticky; top: 0; z-index: 5; background: var(--main); color: var(--on-main);
+  display: flex; justify-content: space-between; align-items: center; gap: 4px 24px;
+  padding: 0 max(5vw, 16px); border-bottom: 2px solid var(--dark);
+}
+.top a { text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }
+.top a:hover { text-decoration: underline; }
+.name { font-weight: 700; font-size: 19px; white-space: nowrap; }
+nav { display: flex; gap: 24px; overflow-x: auto; }
+nav a { flex: none; font-weight: 500; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--main); color: var(--on-main); min-height: min(760px, calc(100svh - 50px)); }
+.intro { padding: clamp(32px, 5vw, 72px) clamp(24px, 4vw, 64px) clamp(32px, 5vw, 72px) max(5vw, 16px); align-self: center; display: grid; gap: 24px; }
+.intro p { font-size: 19px; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+  background: var(--on-main); color: var(--main); border: 2px solid var(--on-main); border-radius: 4px;
+  font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer;
+}
+.btn.line { background: transparent; color: var(--on-main); }
+.btn:hover { text-decoration: underline; }
+
+.plan { position: relative; border-left: 2px solid var(--dark); min-height: 420px; }
+.plan svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.plan text { font-family: inherit; font-weight: 600; font-size: 22px; fill: #1c2430; }
+#pins circle { fill: #d6006c; stroke: #fff; stroke-width: 3; }
+#pins text { fill: #fff; text-anchor: middle; font-size: 20px; }
+.plan figcaption {
+  position: absolute; left: 20px; right: 20px; bottom: 20px; background: #fff; color: var(--dark);
+  border: 2px solid var(--dark); border-radius: 4px; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.4;
+}
+.plan .btn { flex: none; min-width: 128px; background: var(--dark); border-color: var(--dark); color: #fff; }
+
+.band { padding: clamp(48px, 7vw, 96px) max(5vw, 16px, calc((100vw - 1240px) / 2)); }
+.tint { background: var(--tint); }
+.end { background: var(--end); color: #fff; }
+.ruled { border-top: 1px solid var(--rule); }
+
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
+.big { font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
+.bars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; margin-top: 18px; font-size: 15px; }
+.bars i { height: 18px; width: var(--w); background: var(--soft); }
+.bars .hit { background: var(--hit); }
+.awards { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); max-width: none; }
+
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(32px, 6vw, 88px); }
+article { display: grid; gap: 14px; align-content: start; }
+article h3 { font-size: 26px; }
+.wide { grid-column: 1 / -1; }
+.wide > p { max-width: 46em; }
+.flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.flow li {
+  background: var(--bg); border: 2px solid var(--ink); margin-left: -2px; min-height: 60px; padding: 6px 8px;
+  display: grid; place-items: center; text-align: center; font-size: 15px; line-height: 1.2; font-weight: 600; position: relative;
+}
+.flow li:first-child { margin-left: 0; }
+.flow li:last-child { background: var(--end); color: #fff; }
+.flow li + li::before {
+  content: ""; position: absolute; left: -7px; top: 50%; width: 10px; height: 10px; background: var(--bg);
+  border: solid var(--ink); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg);
+}
+.tech { font-size: 15px; color: var(--soft); }
+.tint .tech { color: inherit; }
+
+.jobs { list-style: none; padding: 0; }
+.jobs > li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 40px; padding-block: 28px; border-top: 1px solid var(--rule); }
+.jobs > li:last-child { padding-bottom: 0; }
+.jobs > li > div { display: grid; gap: 10px; max-width: 46em; }
+.when { font-weight: 600; }
+.when span { display: block; font-weight: 400; color: var(--soft); }
+.jobs ul { padding-left: 1.1em; display: grid; gap: 6px; }
+.jobs ul li::marker { color: var(--hit); }
+
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); }
+dt { font-weight: 700; font-size: 19px; margin-bottom: 4px; }
+.study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 56px); margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.study h3 { font-size: 19px; margin-bottom: 4px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+#contact h2 { margin-bottom: 12px; }
+.mail { font-size: clamp(22px, 4.4vw, 52px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin-block: 20px; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .intro { padding-right: max(5vw, 16px); }
+  .plan { border-left: 0; border-top: 2px solid var(--dark); min-height: 0; }
+  .plan svg { position: static; height: auto; aspect-ratio: 1 / .85; }
+  .plan figcaption { position: static; border-width: 2px 0; border-radius: 0; padding-inline: max(5vw, 16px); }
+  .results, .projects { grid-template-columns: minmax(0, 1fr); }
+  .skills, .study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jobs > li { grid-template-columns: minmax(0, 1fr); }
+  .when span { display: inline; margin-left: 10px; }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 88px; }
+  .top { flex-direction: column; align-items: stretch; gap: 0; }
+  .top .name { min-height: 44px; }
+  .top nav { justify-content: space-between; gap: 12px; }
+  .top nav a { font-size: 15px; min-height: 44px; }
+  .plan figcaption { flex-direction: column; align-items: stretch; }
+  .plan text { font-size: 26px; }
+  .skills, .study { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .flow li { font-size: 14px; padding-inline: 11px 5px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .top, .plan, .actions { display: none; } .hero { display: block; } }
