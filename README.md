@@ -6,6 +6,9 @@ The font loads from Google Fonts. Without internet, the page uses a system font.
 | File | What it does |
 |---|---|
 | `index.html` | All text and sections |
+| `desktop-mcp.html` | Case study about the Desktop MCP template |
+| `addnode-plan.jpg` | Image next to the Addnode job |
+| `job-*.svg` | Drawings next to the other jobs (6 files) |
 | `styles.css` | Colours, layout, light and dark theme |
 | `main.js` | The plan drawing and its "Fix errors" button |
 | `favicon.svg` | Browser tab icon |

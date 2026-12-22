@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop MCP case study, Ankush Madankar</title>
+<meta name="description" content="Case study: how I let an AI assistant work with a running Windows desktop app through the Model Context Protocol (MCP), with the user in control of every change.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Letting an AI assistant work with a running desktop app">
+<meta property="og:description" content="A .NET case study about MCP: two processes, one generic server, and a user who decides about every change.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="name" href="index.html">Ankush Madankar</a>
+  <nav aria-label="Main">
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="band end case-top">
+    <h1>Letting an AI assistant work with a running desktop app</h1>
+    <p>I built a reusable .NET template that lets an AI client read data from an open Windows app, and change it only when the user allows it. This page explains the main decisions, what each one costs, and where the limits are.</p>
+
+    <div class="demo">
+      <p class="ask">The AI asks: <strong>set “Update the README” to Done</strong></p>
+      <div class="choices" role="group" aria-label="What happens next">
+        <button type="button" data-case="yes" aria-pressed="false">User says yes</button>
+        <button type="button" data-case="no" aria-pressed="true">User says no</button>
+        <button type="button" data-case="late" aria-pressed="false">User answers too late</button>
+        <button type="button" data-case="off" aria-pressed="false">Bridge is off</button>
+      </div>
+      <ol class="path" id="path">
+        <li class="passed"><b>AI client</b>picks a tool</li>
+        <li class="passed"><b>MCP server</b>finds the app</li>
+        <li class="passed"><b>Bridge in the app</b>checks the request</li>
+        <li class="stopped"><b>User</b>decides in a dialog</li>
+      </ol>
+      <div class="outcome" role="status">
+        <p><b>The AI gets</b><span id="reply">The user said no in the desktop app. Nothing was changed.</span></p>
+        <p><b>The task is</b><span id="task">Open, not changed</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band case">
+    <h2>The problem</h2>
+    <div>
+      <p>A desktop app holds things that no file or API shows: the open document, the current selection, changes that are not saved. An AI assistant is much more useful when it can see them.</p>
+      <p>The Model Context Protocol (MCP) is a standard way to give an AI client tools. But with local servers, the AI client <strong>starts the server itself</strong> and talks to it over standard input and output. A desktop app is already running, and the user started it. So the app cannot be the MCP server.</p>
+    </div>
+  </section>
+
+  <section class="band case ruled">
+    <h2>Starting point: two processes</h2>
+    <div>
+      <p>The basic idea is not mine. I started from an <a href="https://github.com/nicogis/MCP-Server-ArcGIS-Pro-AddIn">open-source ArcGIS Pro sample by nicogis</a> (MIT licence), which connects an add-in to an MCP server through a named pipe. The sample has fixed tools for one app. I made the idea work for any Windows app on .NET 8 or later, and added the security rules and the user's approval.</p>
+      <p>A small MCP server talks to the AI client. A “bridge” inside the app answers that server through a Windows named pipe. The server translates, and the app stays in charge of its own data and rules.</p>
+      <p class="cost"><b>The cost:</b> two connections instead of one, and the server must find the right app. The app writes a small connection file when the bridge starts. The server also checks that the process in that file is still the same one, because Windows uses process numbers again after a crash.</p>
+    </div>
+  </section>
+
+  <section class="band ruled arch">
+    <h2>How the parts fit together</h2>
+    <figure>
+      <svg class="arch-wide" viewBox="0 0 1160 550" role="img" aria-label="The AI client starts the MCP server and talks to it over standard input and output. The MCP server reads the connection file, which the app writes, and then talks to the bridge inside the desktop app through a named pipe. The bridge runs operations. A read goes directly to the app data. A change goes to the app data only after the user says yes.">
+        <rect class="app" x="770" y="1" width="389" height="548" rx="6"/>
+        <text class="b label" x="800" y="36" text-anchor="start">Your desktop app</text>
+        <text class="label" x="800" y="58" text-anchor="start">started by the user</text>
+        <g class="box"><rect x="1" y="90" width="199" height="100" rx="4"/><text class="b" x="100.5" y="135">AI client</text><text x="100.5" y="157">such as Claude Code</text></g>
+        <g class="box"><rect x="370" y="90" width="220" height="100" rx="4"/><text class="b" x="480" y="124">MCP server</text><text x="480" y="146">desktop-mcp</text><text x="480" y="168">started by the AI client</text></g>
+        <g class="box"><rect x="800" y="90" width="330" height="100" rx="4"/><text class="b" x="965" y="124">Bridge</text><text x="965" y="146">checks the secret</text><text x="965" y="168">and the operation name</text></g>
+        <g class="box"><rect x="800" y="230" width="330" height="66" rx="4"/><text class="b" x="965" y="258">Operations</text><text x="965" y="280">the only things the AI can do</text></g>
+        <g class="box key"><rect x="955" y="340" width="175" height="66" rx="4"/><text class="b" x="1042.5" y="368">User approval</text><text x="1042.5" y="390">Yes or No dialog</text></g>
+        <g class="box"><rect x="800" y="450" width="330" height="66" rx="4"/><text class="b" x="965" y="478">App data</text><text x="965" y="500">open documents, selection</text></g>
+        <g class="box"><rect x="370" y="340" width="220" height="66" rx="4"/><text class="b" x="480" y="368">Connection file</text><text x="480" y="390">pipe name and secret</text></g>
+        <path class="wire" d="M206 140L364 140"/><path class="head" d="M370 140L361 135L361 145ZM200 140L209 145L209 135Z"/>
+        <text class="label" x="285" y="126" text-anchor="middle">MCP</text>
+        <text class="label" x="285" y="164" text-anchor="middle">stdin and stdout</text>
+        <path class="wire" d="M596 140L794 140"/><path class="head" d="M800 140L791 135L791 145ZM590 140L599 145L599 135Z"/>
+        <text class="label" x="680" y="126" text-anchor="middle">Named pipe</text>
+        <text class="label" x="680" y="164" text-anchor="middle">one line of JSON</text>
+        <path class="wire" d="M480 340L480 196"/><path class="head" d="M480 190L485 199L475 199Z"/>
+        <text class="label" x="492" y="270" text-anchor="start">server reads</text>
+        <path class="wire" d="M770 373L596 373"/><path class="head" d="M590 373L599 378L599 368Z"/>
+        <text class="label" x="680" y="359" text-anchor="middle">app writes</text>
+        <path class="wire" d="M965 190L965 224"/><path class="head" d="M965 230L960 221L970 221Z"/>
+        <path class="wire" d="M860 296L860 444"/><path class="head" d="M860 450L855 441L865 441Z"/>
+        <text class="label" x="848" y="378" text-anchor="end">Read</text>
+        <path class="wire" d="M1042 296L1042 334"/><path class="head" d="M1042 340L1037 331L1047 331Z"/>
+        <text class="label" x="1054" y="324" text-anchor="start">Change</text>
+        <path class="wire" d="M1042 406L1042 444"/><path class="head" d="M1042 450L1037 441L1047 441Z"/>
+        <text class="label" x="1054" y="434" text-anchor="start">Yes</text>
+      </svg>
+      <svg class="arch-tall" viewBox="0 0 360 907" role="img" aria-label="The AI client starts the MCP server and talks to it over standard input and output. The MCP server reads the connection file, which the app writes, and then talks to the bridge inside the desktop app through a named pipe. The bridge runs operations. A read goes directly to the app data. A change goes to the app data only after the user says yes.">
+        <rect class="app" x="1" y="408" width="358" height="498" rx="6"/>
+        <text class="b label" x="80" y="438" text-anchor="start">Your desktop app</text>
+        <text class="label" x="80" y="460" text-anchor="start">started by the user</text>
+        <g class="box"><rect x="1" y="1" width="358" height="66" rx="4"/><text class="b" x="180" y="29">AI client</text><text x="180" y="51">such as Claude Code</text></g>
+        <path class="wire" d="M180 73L180 125"/><path class="head" d="M180 131L175 122L185 122ZM180 67L185 76L175 76Z"/>
+        <text class="label" x="194" y="104" text-anchor="start">MCP, stdin and stdout</text>
+        <g class="box"><rect x="1" y="131" width="358" height="96" rx="4"/><text class="b" x="180" y="163">MCP server</text><text x="180" y="185">desktop-mcp</text><text x="180" y="207">started by the AI client</text></g>
+        <path class="wire" d="M50 233L50 476"/><path class="head" d="M50 482L45 473L55 473ZM50 227L55 236L45 236Z"/>
+        <text class="label" x="62" y="300" text-anchor="start">Named</text>
+        <text class="label" x="62" y="320" text-anchor="start">pipe</text>
+        <path class="wire" d="M260 286L260 233"/><path class="head" d="M260 227L265 236L255 236Z"/>
+        <text class="label" x="272" y="262" text-anchor="start">reads</text>
+        <g class="box"><rect x="160" y="286" width="199" height="66" rx="4"/><text class="b" x="259.5" y="314">Connection file</text><text x="259.5" y="336">pipe name and secret</text></g>
+        <path class="wire" d="M260 408L260 358"/><path class="head" d="M260 352L265 361L255 361Z"/>
+        <text class="label" x="272" y="386" text-anchor="start">writes</text>
+        <g class="box"><rect x="20" y="482" width="320" height="66" rx="4"/><text class="b" x="180" y="510">Bridge</text><text x="180" y="532">checks secret and operation name</text></g>
+        <path class="wire" d="M180 548L180 578"/><path class="head" d="M180 584L175 575L185 575Z"/>
+        <g class="box"><rect x="20" y="584" width="320" height="66" rx="4"/><text class="b" x="180" y="612">Operations</text><text x="180" y="634">the only things the AI can do</text></g>
+        <path class="wire" d="M80 650L80 812"/><path class="head" d="M80 818L75 809L85 809Z"/>
+        <text class="label" x="92" y="740" text-anchor="start">Read</text>
+        <path class="wire" d="M255 650L255 694"/><path class="head" d="M255 700L250 691L260 691Z"/>
+        <text class="label" x="267" y="680" text-anchor="start">Change</text>
+        <g class="box key"><rect x="170" y="700" width="170" height="66" rx="4"/><text class="b" x="255" y="728">User approval</text><text x="255" y="750">Yes or No dialog</text></g>
+        <path class="wire" d="M255 766L255 812"/><path class="head" d="M255 818L250 809L260 809Z"/>
+        <text class="label" x="267" y="797" text-anchor="start">Yes</text>
+        <g class="box"><rect x="20" y="818" width="320" height="66" rx="4"/><text class="b" x="180" y="846">App data</text><text x="180" y="868">open documents, selection</text></g>
+      </svg>
+      <figcaption>The AI never reaches the app's data directly. Every request goes through the bridge, and a change also needs the user's approval.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band case ruled">
+    <h2>Decision 1: one server for every app</h2>
+    <div>
+      <p>My aim was that an app developer writes operations, not MCP code. Each operation describes itself: its name, what it does, its parameters, and if it changes data. The server asks the app for this list and offers each operation as a tool.</p>
+      <pre><code>public string Name =&gt; "document.getInfo";
+public string Description =&gt;
+    "Gets the name and page count of the open document.";
+
+public Task&lt;BridgeResponse&gt; ExecuteAsync(
+    IReadOnlyDictionary&lt;string, string&gt; args, CancellationToken ct) =&gt;
+    _uiThread.InvokeAsync(() =&gt; BridgeResponse.Success(
+        new { _documents.Current.Name, _documents.Current.PageCount }), ct);</code></pre>
+      <p class="cost"><b>The cost:</b> the tools are known only at run time, so I could not use the simple tool attributes in the MCP library. The server also keeps the last tool list on disk, so the AI can still see the tools when the app is closed and get a clear message.</p>
+    </div>
+  </section>
+
+  <section class="band case ruled">
+    <h2>Decision 2: the user decides inside the app</h2>
+    <div>
+      <p>AI clients often ask before they use a tool, but the app should not depend on that. Every change goes through one class in the app, which shows a dialog with <strong>No</strong> as the default answer.</p>
+      <p>Many dialogs become annoying, so the user can allow changes without asking for one session. Only the user can turn this on. No AI operation can do it, or the AI could switch off its own check. A company can also forbid it completely.</p>
+      <p class="cost"><b>The cost:</b> while a dialog is open, other AI requests must wait and get a “busy” message.</p>
+    </div>
+  </section>
+
+  <section class="band tint case">
+    <h2>What could go wrong, and what stops it</h2>
+    <div>
+      <dl class="risks">
+        <div><dt>The user does not want AI access</dt><dd>The bridge is off until the user turns it on, and it stops with the app.</dd></div>
+        <div><dt>Another Windows user connects</dt><dd>The pipe accepts only the current user. Its name and secret are new at every start.</dd></div>
+        <div><dt>The AI asks for something unexpected</dt><dd>Only registered operations run, and the server passes on only the arguments they declare.</dd></div>
+        <div><dt>A client sends too much, or nothing</dt><dd>Requests have a size limit, and a silent client is dropped after 30 seconds.</dd></div>
+        <div><dt>An error shows private details</dt><dd>The AI gets only a short message. The details stay in the app's log.</dd></div>
+      </dl>
+      <p class="cost"><b>What this does not stop:</b> a harmful program that already runs as the same Windows user can read the connection file. That is why changes still need a yes in the app.</p>
+    </div>
+  </section>
+
+  <section class="band case">
+    <h2>Two details that are easy to miss</h2>
+    <div>
+      <h3>A late yes must not count</h3>
+      <p>The AI client stops waiting after some time. If the user then clicks Yes, the AI has already heard that nothing came back. Making the change now would leave the two sides with different facts. So the app checks again after the dialog, does not make the change, and tells the user.</p>
+      <h3>Closing the app must not freeze it</h3>
+      <p>At exit, waiting for the bridge to finish could lock the app, because a running operation may itself wait for the UI thread. So the app deletes the connection file, cancels the work and does not wait.</p>
+    </div>
+  </section>
+
+  <section class="band case ruled">
+    <h2>Result</h2>
+    <div>
+      <p>The template builds into four NuGet packages and has a sample WPF app. Its 68 automated tests pass, including tests of the whole path from server to app. I also tested the packages in a new, empty app: the tools appeared, and a call returned the right data.</p>
+      <p>The libraries target .NET 8, so both .NET 8 and .NET 10 apps can use them.</p>
+    </div>
+  </section>
+
+  <section class="band case ruled">
+    <h2>Limits, and what I would do next</h2>
+    <div>
+      <ul>
+        <li><b>One AI client at a time.</b> This keeps the app simple. More clients need more pipe connections.</li>
+        <li><b>One running copy of the app.</b> A second copy replaces the connection file of the first. Adding the process number to the name would solve this.</li>
+        <li><b>Windows only,</b> and not yet for older .NET Framework apps, such as Office add-ins.</li>
+      </ul>
+      <p class="tech">C#, .NET 8 and 10, Model Context Protocol, named pipes, WPF, dependency injection, xUnit</p>
+    </div>
+  </section>
+
+  <section class="band end">
+    <h2>Questions about this design?</h2>
+    <p class="links">
+      <a href="mailto:ankush.madankar@gmail.com">Write to me</a>
+      <a href="index.html#projects">See my other projects</a>
+    </p>
+  </section>
+</main>
+
+<script>
+{
+  const cases = {
+    yes: { stop: 4, reply: 'The task, with its new status: Done', task: 'Done' },
+    no: { stop: 3, reply: 'The user said no in the desktop app. Nothing was changed.', task: 'Open, not changed' },
+    late: { stop: 3, reply: 'The desktop app did not answer in time. It may be busy, or waiting for the user to answer a dialog.', task: 'Open. The late yes does not count, and the app tells the user.' },
+    off: { stop: 1, reply: "The AI bridge in 'SampleDesktopApp' is not running. Start the app and turn on its AI bridge, then try again.", task: 'Open. The app never got the request.' },
+  };
+  const steps = [...document.querySelectorAll('#path li')];
+  const buttons = [...document.querySelectorAll('[data-case]')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const { stop, reply, task } = cases[button.dataset.case];
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+    steps.forEach((step, i) => { step.className = i < stop ? 'passed' : i === stop ? 'stopped' : ''; });
+    document.getElementById('reply').textContent = reply;
+    document.getElementById('task').textContent = task;
+  }));
+}
+</script>
+</body>
+</html>

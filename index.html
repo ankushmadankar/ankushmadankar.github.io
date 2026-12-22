@@ -122,6 +122,7 @@
         <p>Lets an AI client read data from a running Windows desktop app, and change it only after the user confirms. One generic server works for every app: you write operations, and each becomes an AI tool.</p>
         <ol class="flow"><li>AI client</li><li>MCP server</li><li>Named pipe</li><li>Your app</li></ol>
         <p class="tech">C#, .NET 8 and 10, Model Context Protocol, named pipes, NuGet</p>
+        <p><a class="more" href="desktop-mcp.html">Read the case study: the decisions, costs and limits</a></p>
       </article>
       <article>
         <h3>Web API MCP template</h3>
@@ -154,17 +155,18 @@
           <p>I work on Sokigo's Map &amp; Planning products, and help move customers from GEOSECMA and ArcMap to the Gaida platform.</p>
           <ul>
             <li>Make design and architecture decisions, review code and guide team members.</li>
-            <li>Design and develop main parts of an ArcGIS Pro add-in: Plan Explorer, attribute editing, hyperlink and legend tools.</li>
-            <li>Build a validation engine that finds geometry and attribute errors in plans and corrects them, with undo.</li>
+            <li>Design and develop main parts of an ArcGIS Pro add-in: Plan Explorer, attribute editing, and a validation engine that finds geometry and attribute errors in plans and corrects them, with undo.</li>
             <li>Deliver workflows that publish plans to Sweden's national platform (NGP), with status tracking and GeoJSON import and export.</li>
-            <li>Develop offline editing and sync between desktop and server.</li>
-            <li>Find the root causes of crashes and hangs, and make the add-in more stable.</li>
             <li>Built an internal proof of concept with the Model Context Protocol (MCP), so an AI assistant can read the selected plan and explain its validation errors. It is read-only and off by default.</li>
             <li>Created an AI-assisted workflow with Claude, where one session looks for bugs and another tries to disprove them.</li>
             <li>Researched how retrieval-augmented generation (RAG) could suggest the right plan regulations, with rule checks and user approval.</li>
           </ul>
           <p class="tech">C#, ArcGIS Pro SDK, WPF, MVVM, NetTopologySuite, Web API, EF Core, SQL Server, xUnit, MCP, Claude</p>
         </div>
+        <figure>
+          <a href="addnode-plan.jpg"><img src="addnode-plan.jpg" width="1200" height="800" loading="lazy" alt="A tablet with a digital zoning plan, lying on the same plan drawn on paper. The tablet shows the rules for one housing area."></a>
+          <figcaption>From paper plan to digital plan data. Illustration with a fictional plan.</figcaption>
+        </figure>
       </li>
       <li>
         <p class="when">Aug 2021 to Sep 2023<span>Pune</span></p>
@@ -173,12 +175,17 @@
           <p>SiMetry, an application to connect to and view many kinds of data.</p>
           <ul>
             <li>Led several services from start to finish and owned several modules.</li>
+            <li>Wrote domain-driven microservices in .NET Core, and worked on their deployment and configuration.</li>
             <li>Built the identity and access service used by several microservices.</li>
             <li>Developed a scheduler service with Quartz.NET, RabbitMQ and CQRS.</li>
             <li>Designed a report builder in Angular for tenant billing and charts.</li>
           </ul>
           <p class="tech">ASP.NET Core, Angular, TypeScript, gRPC, MongoDB, PostgreSQL, RabbitMQ, Azure DevOps</p>
         </div>
+        <figure>
+          <a href="job-simetry.svg"><img src="job-simetry.svg" width="1200" height="800" loading="lazy" alt="Paper sheets with a table, a map, a line chart and a gauge. A tablet on top shows their data together as charts."></a>
+          <figcaption>Many kinds of data in one view.</figcaption>
+        </figure>
       </li>
       <li>
         <p class="when">Jan 2020 to Aug 2021<span>Nagpur</span></p>
@@ -186,11 +193,15 @@
           <h3>Senior Engineering Lead, Persistent Systems</h3>
           <p>NMX, a system that operates and controls broadcast and streaming services.</p>
           <ul>
-            <li>Used dotTrace to find and remove performance problems, including slow startup.</li>
+            <li>Made startup 4x faster through lazy loading, and used dotTrace to find and remove other slow parts.</li>
             <li>Solved field issues, studied the impact of changes and delivered new features.</li>
           </ul>
           <p class="tech">C#, WPF, WCF, microservices, AWS-hosted services, dotTrace</p>
         </div>
+        <figure>
+          <a href="job-nmx.svg"><img src="job-nmx.svg" width="1200" height="800" loading="lazy" alt="Broadcast equipment with cables. A screen on top shows six video channels, and one of them has an alarm."></a>
+          <figcaption>Video channels on a control screen, with one alarm.</figcaption>
+        </figure>
       </li>
       <li>
         <p class="when">Sep 2017 to Jan 2020<span>Pune</span></p>
@@ -199,34 +210,67 @@
           <p>WESTCAD-E, a control system for railway signalling, including ETCS.</p>
           <ul>
             <li>Built a data connector for devices on BACnet networks.</li>
+            <li>Worked on desktop and web clients in a system whose nodes talk to each other over UDP.</li>
+            <li>Connected third-party components, and studied the impact of each change before building it.</li>
             <li>Explored ML.NET to predict alarms and errors.</li>
           </ul>
           <p class="tech">C#, WinForms, WPF, ASP.NET MVC, Angular, UDP, BACnet, ML.NET</p>
         </div>
+        <figure>
+          <a href="job-signalling.svg"><img src="job-signalling.svg" width="1200" height="800" loading="lazy" alt="Railway tracks seen from above with a waiting train. A screen on top shows the same station with signals, a red occupied track and a green route."></a>
+          <figcaption>A safe route set past a waiting train.</figcaption>
+        </figure>
       </li>
       <li>
         <p class="when">Feb 2016 to Aug 2017<span>Pune</span></p>
         <div>
           <h3>Senior Software Engineer, Bosch</h3>
-          <p>XMS (Xtended Mobility Suite): query tuning, change requests, user support and code reviews.</p>
+          <p>XMS (Xtended Mobility Suite): development and user support.</p>
+          <ul>
+            <li>Made database queries up to 8x faster by tuning Entity Framework LINQ queries.</li>
+            <li>Used AppFabric reports to study application performance, and solved errors reported by users.</li>
+            <li>Estimated and built change requests, and took part in code reviews.</li>
+          </ul>
           <p class="tech">C#, WCF, Web API, SQL Server, WPF, Windows Services</p>
         </div>
+        <figure>
+          <a href="job-queries.svg"><img src="job-queries.svg" width="1200" height="600" loading="lazy" alt="Before tuning, a query reads every row of a table. After tuning, it follows an index to one row and takes much less time."></a>
+          <figcaption>Query tuning: read only the rows you need.</figcaption>
+        </figure>
       </li>
       <li>
         <p class="when">May 2015 to Jan 2016<span>Pune</span></p>
         <div>
           <h3>Software Developer, Decos Software Development</h3>
-          <p>The reporting feature of OTOsuite, software for hearing-care professionals.</p>
+          <p>OTOsuite, software that hearing-care professionals use worldwide.</p>
+          <ul>
+            <li>Developed the reporting feature and connected it to OTOsuite, with support for complex report templates.</li>
+            <li>Wrote the specifications for the report elements.</li>
+            <li>Managed NuGet packages shared by several modules, and supported build automation.</li>
+          </ul>
           <p class="tech">C#, WPF, Moq, WiX, NuGet, Jenkins</p>
         </div>
+        <figure>
+          <a href="job-reports.svg"><img src="job-reports.svg" width="1200" height="600" loading="lazy" alt="A paper hearing test report with a chart. A tablet on top shows the same chart being placed in a report template."></a>
+          <figcaption>A hearing test report, with made-up values.</figcaption>
+        </figure>
       </li>
       <li>
         <p class="when">Jun 2012 to May 2015<span>Nagpur</span></p>
         <div>
           <h3>Programmer, Excellon Software</h3>
-          <p>A cloud-based management system for vehicle dealers: screens, reports, stored procedures and a central email service.</p>
+          <p>A cloud-based management system for vehicle dealers.</p>
+          <ul>
+            <li>Built screens and reports with DevExpress, and business logic with Entity Data Model and stored procedures.</li>
+            <li>Built a central email service, and supported data interfaces and archiving.</li>
+            <li>Helped develop services for Android and Windows Phone apps.</li>
+          </ul>
           <p class="tech">C#, WPF, WCF, ASP.NET MVC, SQL Server, Azure, DevExpress</p>
         </div>
+        <figure>
+          <a href="job-dealers.svg"><img src="job-dealers.svg" width="1200" height="600" loading="lazy" alt="A vehicle dealer with three areas: a car in the showroom, a car on a lift in the workshop, and shelves with spare parts. All three connect to one screen for sales, service and parts."></a>
+          <figcaption>Sales, workshop and spare parts in one system.</figcaption>
+        </figure>
       </li>
     </ol>
   </section>
@@ -265,7 +309,7 @@
     <p>Write to me about .NET engineering, architecture or GIS work.</p>
     <p class="mail"><a href="mailto:ankush.madankar@gmail.com">ankush.madankar@gmail.com</a></p>
     <p class="links">
-      <a href="https://linkedin.com/in/ankushmadankar-286b81a0" rel="me noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/ankush-madankar-286b81a0/" rel="me noopener">LinkedIn</a>
       <a href="https://github.com/ankushmadankar" rel="me noopener">GitHub</a>
     </p>
   </section>
