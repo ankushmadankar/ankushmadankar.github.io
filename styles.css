@@ -7,6 +7,7 @@
   --rule: light-dark(#cfd4db, #39414d);
   --dark: #1c2430;
   --main: #0d5570; --on-main: #ffffff; --end: #0d5570;
+  --link: light-dark(#005c9e, #8fd3ea);
   --tint: light-dark(#cde8ef, #12323f); --hit: light-dark(#d4431f, #ff8a66); --housing: #f7c3a2;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -20,7 +21,9 @@ h1, h2, h3 { text-wrap: balance; }
 h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.05; letter-spacing: -.02em; }
 h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -.015em; margin-bottom: clamp(24px, 3vw, 44px); }
 h3 { font-size: 22px; line-height: 1.25; }
-a { color: inherit; text-underline-offset: 4px; }
+a { color: var(--link); text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 3px; }
+.top a, .end a:not(.btn) { color: inherit; }
 :focus-visible { outline: 3px solid var(--hit); outline-offset: 3px; }
 .top :focus-visible, .intro :focus-visible, .end :focus-visible { outline-color: currentColor; }
 .top :focus-visible { outline-offset: -3px; }
@@ -95,7 +98,10 @@ article h3 { font-size: 26px; }
 }
 .tech { font-size: 15px; color: var(--soft); }
 .tint .tech { color: inherit; }
-.more { font-weight: 600; }
+.more { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; border: 2px solid var(--link); border-radius: 4px; background: var(--link); color: var(--bg); font-weight: 600; text-decoration: none; }
+.more::after { content: "\2192" / ""; }
+.out::after { content: "\2197" / ""; display: inline-block; margin-left: 6px; font-size: .75em; }
+.more:hover { text-decoration: underline; }
 
 .jobs { list-style: none; padding: 0; }
 .jobs > li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 40px; padding-block: 28px; border-top: 1px solid var(--rule); }
@@ -119,7 +125,7 @@ dt { font-weight: 700; font-size: 19px; margin-bottom: 4px; }
 .study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 56px); margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--rule); }
 .study h3 { font-size: 19px; margin-bottom: 4px; }
 
-.links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 #contact h2 { margin-bottom: 12px; }
 .mail { font-size: clamp(22px, 4.4vw, 52px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin-block: 20px; overflow-wrap: anywhere; }
